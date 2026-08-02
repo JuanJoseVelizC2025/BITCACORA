@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Normalización sin dolor: 1FN, 2FN y 3FN con un ejemplo real — Bitácora de Sistemas</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav">
+    <a href="../index.html" class="logo"><span class="node-dot"></span>Bitácora de Sistemas</a>
+    <div class="nav-links">
+      <a href="../index.html">Artículos</a>
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html" class="btn">Iniciar sesión</a>
+      <a href="registro.html" class="btn btn-solid">Crear cuenta</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <article class="article-head">
+    <span class="tag tag-bd"><span class="dot"></span>Bases de Datos</span>
+    <h1>Normalización sin dolor: 1FN, 2FN y 3FN con un ejemplo real</h1>
+    <div class="article-meta">
+      <span>Base de Datos II · Ing. Gilberto Argueta</span>
+      <span>14 JUN 2026</span>
+      <span>7 min de lectura</span>
+    </div>
+  </article>
+
+  <div class="article-body">
+    <p>Normalizar una base de datos significa reorganizar sus tablas para eliminar información repetida y evitar inconsistencias. Se hace en pasos llamados formas normales.</p>
+
+    <h2>Punto de partida: una tabla desordenada</h2>
+    <pre>Pedido | Cliente  | Productos          | Ciudad
+1      | Castillo | Mouse, Teclado     | Cuilapa
+2      | Pérez    | Monitor            | Taxisco</pre>
+    <p>Aquí ya hay un problema: la columna "Productos" guarda varios valores en una sola celda.</p>
+
+    <h2>Primera Forma Normal (1FN)</h2>
+    <p>Exige que cada celda tenga un solo valor (atómico), y que no haya grupos repetidos. La tabla anterior se separa así:</p>
+    <pre>Pedido | Cliente  | Producto | Ciudad
+1      | Castillo | Mouse    | Cuilapa
+1      | Castillo | Teclado  | Cuilapa
+2      | Pérez    | Monitor  | Taxisco</pre>
+
+    <div class="callout">En 1FN ya no hay listas dentro de una celda, pero todavía hay datos repetidos (Cliente y Ciudad se repiten para el pedido 1).</div>
+
+    <h2>Segunda Forma Normal (2FN)</h2>
+    <p>Exige estar en 1FN y que todo atributo no clave dependa de la clave completa, no solo de una parte. Aquí separamos los datos del cliente en su propia tabla:</p>
+    <pre>-- Tabla Clientes
+Cliente  | Ciudad
+Castillo | Cuilapa
+Pérez    | Taxisco
+
+-- Tabla Pedidos_Productos
+Pedido | Cliente  | Producto
+1      | Castillo | Mouse
+1      | Castillo | Teclado
+2      | Pérez    | Monitor</pre>
+
+    <h2>Tercera Forma Normal (3FN)</h2>
+    <p>Exige estar en 2FN y eliminar dependencias transitivas: ningún atributo no clave debe depender de otro atributo no clave. Si, por ejemplo, el precio de un producto dependiera del proveedor, y el proveedor de la ciudad, habría que separar esa cadena en tablas independientes.</p>
+
+    <h2>¿Por qué vale la pena el esfuerzo?</h2>
+    <p>Una base de datos normalizada evita que, al actualizar un dato (como la ciudad de un cliente), tengas que cambiarlo en decenas de filas repetidas. Reduce errores y facilita el mantenimiento a largo plazo.</p>
+  </div>
+
+  <div class="node-line"><span class="node-dot"></span></div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>Bitácora de Sistemas — apuntes de un estudiante e ingeniero en sistemas, Guatemala.</p>
+    <div class="footer-links">
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html">Iniciar sesión</a>
+      <a href="registro.html">Crear cuenta</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

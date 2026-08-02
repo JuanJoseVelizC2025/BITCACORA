@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El modelo OSI explicado con lo que ya conoces — Bitácora de Sistemas</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav">
+    <a href="../index.html" class="logo"><span class="node-dot"></span>Bitácora de Sistemas</a>
+    <div class="nav-links">
+      <a href="../index.html">Artículos</a>
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html" class="btn">Iniciar sesión</a>
+      <a href="registro.html" class="btn btn-solid">Crear cuenta</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <article class="article-head">
+    <span class="tag tag-redes"><span class="dot"></span>Redes</span>
+    <h1>El modelo OSI explicado con lo que ya conoces: switches, hubs y routers</h1>
+    <div class="article-meta">
+      <span>Redes de Computadoras · Ing. Wylian Cabezas</span>
+      <span>05 AGO 2026</span>
+      <span>6 min de lectura</span>
+    </div>
+  </article>
+
+  <div class="article-body">
+    <p>El modelo OSI suele enseñarse como una lista de siete capas para memorizar de arriba a abajo. Pero se entiende mucho mejor si lo conectamos con equipos que ya conocemos.</p>
+
+    <h2>Capa 1 — Física: el HUB</h2>
+    <p>Es el nivel de cables, señales eléctricas y bits. Un HUB vive exactamente aquí: no entiende direcciones, solo repite señal eléctrica hacia todos sus puertos.</p>
+
+    <h2>Capa 2 — Enlace de datos: el switch</h2>
+    <p>Aquí aparecen las direcciones MAC y las tramas. Un switch lee estas direcciones para decidir a qué puerto enviar cada trama, en lugar de repetirla a todos.</p>
+
+    <div class="callout">Truco para recordar el orden: "Física, Enlace, Red, Transporte, Sesión, Presentación, Aplicación" — cada capa depende de que la anterior funcione.</div>
+
+    <h2>Capa 3 — Red: el router</h2>
+    <p>Introduce las direcciones IP y el enrutamiento entre redes distintas. Un router decide por qué camino debe salir un paquete para llegar a una red diferente a la suya.</p>
+
+    <h2>Capas 4 a 7: donde vive el software</h2>
+    <p>Transporte (TCP/UDP) se encarga de que los datos lleguen completos y en orden. Sesión, Presentación y Aplicación son responsabilidad casi total del software: un navegador, un cliente de correo, una app.</p>
+
+    <h2>Por qué importa entender esto en la práctica</h2>
+    <p>Cuando algo falla en una red, pensar en capas ayuda a diagnosticar: si no hay señal, el problema probablemente está en la Capa 1; si hay señal pero no conectividad entre redes, probablemente esté en la Capa 3. Es una herramienta de diagnóstico, no solo teoría de examen.</p>
+  </div>
+
+  <div class="node-line"><span class="node-dot"></span></div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>Bitácora de Sistemas — apuntes de un estudiante e ingeniero en sistemas, Guatemala.</p>
+    <div class="footer-links">
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html">Iniciar sesión</a>
+      <a href="registro.html">Crear cuenta</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

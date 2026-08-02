@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitácora de Sistemas — Notas de un Ingeniero en Sistemas</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav">
+    <a href="index.html" class="logo"><span class="node-dot"></span>Bitácora de Sistemas</a>
+    <div class="nav-links">
+      <a href="index.html">Artículos</a>
+      <a href="pages/sobre.html">Sobre el blog</a>
+      <a href="pages/login.html" class="btn">Iniciar sesión</a>
+      <a href="pages/registro.html" class="btn btn-solid">Crear cuenta</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Redes · Bases de Datos · Programación · Servidores</div>
+    <h1>Notas de campo de un ingeniero en sistemas, mientras aprende y trabaja.</h1>
+    <p class="lede">Apuntes, guías y errores resueltos sobre redes, bases de datos, programación y administración de servidores — escritos a medida que se estudian y se viven en el trabajo real.</p>
+  </section>
+
+  <a href="pages/modelo-osi.html" class="featured">
+    <div>
+      <span class="tag tag-redes"><span class="dot"></span>Redes</span>
+      <h2>El modelo OSI explicado con lo que ya conoces: switches, hubs y routers</h2>
+      <p>Por qué un hub inunda la red con tráfico y un switch no, y cómo entender las siete capas sin memorizarlas de forma mecánica.</p>
+      <div class="featured-meta">05 AGO 2026 · 6 MIN DE LECTURA</div>
+    </div>
+    <div class="featured-visual">
+      <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="60" x2="150" y2="110" stroke="#DBD1BC" stroke-width="1.5"/>
+        <line x1="150" y1="110" x2="240" y2="50" stroke="#DBD1BC" stroke-width="1.5"/>
+        <line x1="150" y1="110" x2="90" y2="170" stroke="#DBD1BC" stroke-width="1.5"/>
+        <line x1="150" y1="110" x2="220" y2="170" stroke="#DBD1BC" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="7" fill="#52716A"/>
+        <circle cx="150" cy="110" r="10" fill="#3A362E"/>
+        <circle cx="240" cy="50" r="7" fill="#B8894F"/>
+        <circle cx="90" cy="170" r="7" fill="#5E7A94"/>
+        <circle cx="220" cy="170" r="7" fill="#A56A52"/>
+      </svg>
+    </div>
+  </a>
+
+  <div class="node-line"><span class="node-dot"></span></div>
+
+  <section>
+    <div class="section-title">
+      <h2>Últimos artículos</h2>
+      <span>04 PUBLICADOS</span>
+    </div>
+
+    <div class="grid">
+
+      <a href="pages/hub-switch.html" class="card">
+        <span class="tag tag-redes"><span class="dot"></span>Redes</span>
+        <h3>Por qué un HUB retransmite a todos los puertos (y un switch no)</h3>
+        <p>Broadcast, dominios de colisión y la diferencia real entre estos dos equipos, con ejemplos en Packet Tracer.</p>
+        <div class="card-meta"><span>Ing. Wylian Cabezas</span><span>05 AGO</span></div>
+      </a>
+
+      <a href="pages/ddl-dml.html" class="card">
+        <span class="tag tag-bd"><span class="dot"></span>Bases de Datos</span>
+        <h3>DDL vs DML: la diferencia que casi todos confunden al inicio</h3>
+        <p>Un repaso práctico de CREATE, ALTER y DROP frente a INSERT, UPDATE y DELETE, con ejemplos aplicados.</p>
+        <div class="card-meta"><span>Base de Datos II</span><span>28 JUL</span></div>
+      </a>
+
+      <a href="pages/wordpress-droplet.html" class="card">
+        <span class="tag tag-servidores"><span class="dot"></span>Servidores</span>
+        <h3>Desplegar WordPress en un droplet: de cero a HTTPS</h3>
+        <p>Apache, PHP, certbot y DNS en Namecheap — todo lo que salió mal la primera vez y cómo evitarlo.</p>
+        <div class="card-meta"><span>DigitalOcean</span><span>19 JUL</span></div>
+      </a>
+
+      <a href="pages/ensamblador-juego.html" class="card">
+        <span class="tag tag-prog"><span class="dot"></span>Programación</span>
+        <h3>Lo que aprendí construyendo un juego en ensamblador x86</h3>
+        <p>Modo gráfico 13h, detección de colisiones y puntaje, todo escrito a mano en TASM.</p>
+        <div class="card-meta"><span>Space Raid</span><span>02 JUL</span></div>
+      </a>
+
+      <a href="pages/topologias-red.html" class="card">
+        <span class="tag tag-redes"><span class="dot"></span>Redes</span>
+        <h3>Topologías de red: de la estrella al modelo que realmente usamos</h3>
+        <p>Ventajas y desventajas de cada topología, y por qué casi toda red moderna termina siendo un híbrido.</p>
+        <div class="card-meta"><span>Redes de Computadoras</span><span>26 JUN</span></div>
+      </a>
+
+      <a href="pages/normalizacion.html" class="card">
+        <span class="tag tag-bd"><span class="dot"></span>Bases de Datos</span>
+        <h3>Normalización sin dolor: 1FN, 2FN y 3FN con un ejemplo real</h3>
+        <p>Cómo pasar una tabla desordenada a un modelo normalizado, paso por paso.</p>
+        <div class="card-meta"><span>Base de Datos II</span><span>14 JUN</span></div>
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>Bitácora de Sistemas — apuntes de un estudiante e ingeniero en sistemas, Guatemala.</p>
+    <div class="footer-links">
+      <a href="pages/sobre.html">Sobre el blog</a>
+      <a href="pages/login.html">Iniciar sesión</a>
+      <a href="pages/registro.html">Crear cuenta</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

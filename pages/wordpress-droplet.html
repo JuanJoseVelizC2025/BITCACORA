@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desplegar WordPress en un droplet: de cero a HTTPS — Bitácora de Sistemas</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav">
+    <a href="../index.html" class="logo"><span class="node-dot"></span>Bitácora de Sistemas</a>
+    <div class="nav-links">
+      <a href="../index.html">Artículos</a>
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html" class="btn">Iniciar sesión</a>
+      <a href="registro.html" class="btn btn-solid">Crear cuenta</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <article class="article-head">
+    <span class="tag tag-servidores"><span class="dot"></span>Servidores</span>
+    <h1>Desplegar WordPress en un droplet: de cero a HTTPS</h1>
+    <div class="article-meta">
+      <span>Análisis de Sistemas 1 · DigitalOcean</span>
+      <span>19 JUL 2026</span>
+      <span>8 min de lectura</span>
+    </div>
+  </article>
+
+  <div class="article-body">
+    <p>Este fue mi primer proyecto tocando un servidor Linux de verdad, sin experiencia previa. Aquí resumo el camino completo, incluyendo lo que salió mal.</p>
+
+    <h2>1. Preparar el droplet</h2>
+    <p>Un droplet de DigitalOcean es básicamente una máquina virtual Linux (Ubuntu, en este caso) a la que se accede por SSH. Una vez creado, lo primero es actualizar los paquetes del sistema e instalar el stack necesario: Apache como servidor web, PHP para ejecutar WordPress, y MySQL/MariaDB como base de datos.</p>
+
+    <h2>2. Apuntar el dominio</h2>
+    <p>En Namecheap se configuran los registros DNS tipo <code>A</code> apuntando la IP del droplet hacia el dominio (en este caso, smartservicedesk.tech). Este paso tarda en propagarse, a veces varias horas, así que conviene hacerlo temprano.</p>
+
+    <div class="callout">Error común: probar el dominio antes de que el DNS se propague y pensar que algo falló en el servidor, cuando en realidad solo hay que esperar.</div>
+
+    <h2>3. Instalar WordPress</h2>
+    <p>Con Apache y PHP funcionando, se descarga WordPress, se crea la base de datos correspondiente, y se configura el archivo <code>wp-config.php</code> con las credenciales. Desde ahí, el asistente de instalación de WordPress hace el resto por interfaz web.</p>
+
+    <h2>4. Certificado SSL con Certbot</h2>
+    <p>Para pasar de HTTP a HTTPS se usó Certbot, que automatiza la obtención y renovación de certificados SSL gratuitos de Let's Encrypt:</p>
+    <pre>sudo apt install certbot python3-certbot-apache
+sudo certbot --apache -d smartservicedesk.tech</pre>
+    <p>Certbot configura automáticamente Apache para redirigir todo el tráfico HTTP hacia HTTPS.</p>
+
+    <h2>Lo que más costó</h2>
+    <p>Los permisos de archivos y carpetas de Apache, y entender por qué WordPress a veces no podía escribir en su propio directorio. La solución fue ajustar el dueño de los archivos al usuario de Apache (<code>www-data</code>) en las carpetas necesarias.</p>
+  </div>
+
+  <div class="node-line"><span class="node-dot"></span></div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>Bitácora de Sistemas — apuntes de un estudiante e ingeniero en sistemas, Guatemala.</p>
+    <div class="footer-links">
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html">Iniciar sesión</a>
+      <a href="registro.html">Crear cuenta</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

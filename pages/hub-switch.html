@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Por qué un HUB retransmite a todos los puertos — Bitácora de Sistemas</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav">
+    <a href="../index.html" class="logo"><span class="node-dot"></span>Bitácora de Sistemas</a>
+    <div class="nav-links">
+      <a href="../index.html">Artículos</a>
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html" class="btn">Iniciar sesión</a>
+      <a href="registro.html" class="btn btn-solid">Crear cuenta</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <article class="article-head">
+    <span class="tag tag-redes"><span class="dot"></span>Redes</span>
+    <h1>Por qué un HUB retransmite a todos los puertos (y un switch no)</h1>
+    <div class="article-meta">
+      <span>Redes de Computadoras · Ing. Wylian Cabezas</span>
+      <span>05 AGO 2026</span>
+      <span>6 min de lectura</span>
+    </div>
+  </article>
+
+  <div class="article-body">
+    <p>Uno de los primeros conceptos que generan confusión en Redes de Computadoras es entender por qué un HUB envía la información a todos los dispositivos conectados, en lugar de mandarla solo al destinatario. La respuesta está en cómo opera cada equipo a nivel de capa.</p>
+
+    <h2>Un HUB no sabe a quién le hablas</h2>
+    <p>Un HUB trabaja en la Capa 1 del modelo OSI, la capa física. Esto significa que no interpreta direcciones, no lee tramas ni sabe qué dispositivo está conectado a cada puerto. Simplemente recibe una señal eléctrica por un puerto y la repite hacia todos los demás puertos.</p>
+
+    <div class="callout">En términos prácticos: todos los dispositivos conectados a un HUB comparten el mismo dominio de colisión y el mismo dominio de broadcast.</div>
+
+    <h2>El switch sí sabe</h2>
+    <p>Un switch, en cambio, opera en la Capa 2, la capa de enlace de datos. Es capaz de leer la dirección MAC de origen y destino dentro de cada trama, y construye una tabla interna que asocia direcciones MAC con puertos físicos. Con esa tabla, envía el tráfico únicamente al puerto correcto.</p>
+
+    <h2>Comprobándolo en Packet Tracer</h2>
+    <p>Una forma sencilla de verlo es armar una topología simple:</p>
+    <ul>
+      <li>Tres computadoras conectadas a un HUB</li>
+      <li>Las mismas tres computadoras conectadas a un switch</li>
+      <li>Enviar un mensaje simple (PDU) de una PC a otra en modo simulación</li>
+    </ul>
+    <p>Con el HUB, se observa cómo el mensaje llega a las tres computadoras. Con el switch, después del primer envío, el mensaje solo llega al destinatario correcto.</p>
+
+    <pre>PC0 --> HUB --> [PC0, PC1, PC2]   (todos reciben)
+PC0 --> SWITCH --> [PC1]           (solo el destinatario, tras aprender la MAC)</pre>
+
+    <h2>Por qué esto importa en la práctica</h2>
+    <p>Aunque hoy casi no se usan HUBs en redes reales, entender esta diferencia es la base para comprender conceptos posteriores como dominios de colisión, segmentación de red y por qué los switches mejoran tanto el rendimiento frente a las topologías antiguas.</p>
+  </div>
+
+  <div class="node-line"><span class="node-dot"></span></div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>Bitácora de Sistemas — apuntes de un estudiante e ingeniero en sistemas, Guatemala.</p>
+    <div class="footer-links">
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html">Iniciar sesión</a>
+      <a href="registro.html">Crear cuenta</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

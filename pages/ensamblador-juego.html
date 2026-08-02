@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lo que aprendí construyendo un juego en ensamblador x86 — Bitácora de Sistemas</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav">
+    <a href="../index.html" class="logo"><span class="node-dot"></span>Bitácora de Sistemas</a>
+    <div class="nav-links">
+      <a href="../index.html">Artículos</a>
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html" class="btn">Iniciar sesión</a>
+      <a href="registro.html" class="btn btn-solid">Crear cuenta</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <article class="article-head">
+    <span class="tag tag-prog"><span class="dot"></span>Programación</span>
+    <h1>Lo que aprendí construyendo un juego en ensamblador x86</h1>
+    <div class="article-meta">
+      <span>Space Raid · Proyecto TASM/TLINK</span>
+      <span>02 JUL 2026</span>
+      <span>7 min de lectura</span>
+    </div>
+  </article>
+
+  <div class="article-body">
+    <p>Space Raid fue un proyecto inspirado en River Raid, escrito completamente en ensamblador x86 usando TASM y TLINK. Trabajar sin las comodidades de un lenguaje de alto nivel cambia por completo la forma de pensar un programa.</p>
+
+    <h2>Modo gráfico 13h</h2>
+    <p>Para dibujar en pantalla se usó el modo de video 13h (320x200 píxeles, 256 colores), accesible directamente escribiendo en la memoria de video a partir de la dirección <code>0xA000</code>. Cada píxel es literalmente un byte en esa memoria.</p>
+
+    <div class="callout">No hay funciones como <code>drawPixel()</code>: hay que calcular manualmente el offset en memoria a partir de las coordenadas X, Y del píxel.</div>
+
+    <h2>Detección de colisiones</h2>
+    <p>Sin motores de físicas ni librerías, la colisión se resolvió comparando manualmente los rectángulos delimitadores (bounding boxes) de la nave y los obstáculos en cada ciclo del juego, usando comparaciones aritméticas directas sobre las coordenadas guardadas en registros y memoria.</p>
+
+    <h2>Puntaje y HUD</h2>
+    <p>Mostrar el puntaje en pantalla implicó convertir números binarios a su representación en caracteres ASCII para poder dibujarlos como texto sobre el área de juego, ya que no existe una función nativa de "imprimir número" en este nivel tan bajo.</p>
+
+    <h2>La lección principal</h2>
+    <p>Trabajar en ensamblador obliga a entender qué está pasando realmente en la máquina: registros, memoria, interrupciones del BIOS. Es mucho más lento de escribir que en un lenguaje moderno, pero deja una base muy sólida para entender por qué los lenguajes de alto nivel existen y qué resuelven por debajo.</p>
+  </div>
+
+  <div class="node-line"><span class="node-dot"></span></div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>Bitácora de Sistemas — apuntes de un estudiante e ingeniero en sistemas, Guatemala.</p>
+    <div class="footer-links">
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html">Iniciar sesión</a>
+      <a href="registro.html">Crear cuenta</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

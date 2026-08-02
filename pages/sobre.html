@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre el blog — Bitácora de Sistemas</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav">
+    <a href="../index.html" class="logo"><span class="node-dot"></span>Bitácora de Sistemas</a>
+    <div class="nav-links">
+      <a href="../index.html">Artículos</a>
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html" class="btn">Iniciar sesión</a>
+      <a href="registro.html" class="btn btn-solid">Crear cuenta</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="about-grid">
+    <div class="avatar-node">
+      <svg viewBox="0 0 300 300" width="100%" height="100%">
+        <line x1="150" y1="150" x2="80" y2="90" stroke="#DBD1BC" stroke-width="1.5"/>
+        <line x1="150" y1="150" x2="220" y2="80" stroke="#DBD1BC" stroke-width="1.5"/>
+        <line x1="150" y1="150" x2="70" y2="220" stroke="#DBD1BC" stroke-width="1.5"/>
+        <line x1="150" y1="150" x2="230" y2="220" stroke="#DBD1BC" stroke-width="1.5"/>
+        <line x1="150" y1="150" x2="150" y2="60" stroke="#DBD1BC" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="16" fill="#3A362E"/>
+        <circle cx="80" cy="90" r="9" fill="#52716A"/>
+        <circle cx="220" cy="80" r="9" fill="#B8894F"/>
+        <circle cx="70" cy="220" r="9" fill="#5E7A94"/>
+        <circle cx="230" cy="220" r="9" fill="#A56A52"/>
+        <circle cx="150" cy="60" r="9" fill="#52716A"/>
+      </svg>
+    </div>
+
+    <div>
+      <div class="eyebrow">Sobre el blog</div>
+      <h1>Un cuaderno de bitácora para ir documentando el camino de la carrera</h1>
+      <p>Bitácora de Sistemas nace como un espacio para registrar lo que se aprende estudiando Ingeniería en Sistemas de Información y Ciencias de la Computación, y lo que se resuelve trabajando como ingeniero en sistemas en el día a día.</p>
+      <p>No es un blog personal en el sentido tradicional: el foco está en el contenido técnico — redes, bases de datos, programación y administración de servidores — más que en la persona detrás de él. La idea es que cada artículo sirva tanto de recordatorio propio como de guía para cualquier otro estudiante que esté pasando por lo mismo.</p>
+      <p>Los temas surgen directamente de los cursos que se van cursando y de los problemas reales que aparecen al desplegar sistemas, administrar servidores y trabajar con datos.</p>
+
+      <div class="stack-list">
+        <span class="stack-item">Redes de Computadoras</span>
+        <span class="stack-item">Bases de Datos</span>
+        <span class="stack-item">Linux / Servidores</span>
+        <span class="stack-item">Ensamblador x86</span>
+        <span class="stack-item">WordPress / DevOps</span>
+        <span class="stack-item">Packet Tracer</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="node-line"><span class="node-dot"></span></div>
+
+  <section class="css-table-section">
+    <div class="section-title">
+      <h2>Técnicas de CSS aplicadas en este sitio</h2>
+      <span>PASA EL CURSOR SOBRE UNA FILA</span>
+    </div>
+    <div class="table-wrap">
+      <table class="css-table">
+        <thead>
+          <tr>
+            <th>Propiedad / técnica</th>
+            <th>Dónde se usa</th>
+            <th>Qué resuelve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">display: grid</td>
+            <td>Grid de artículos y sección "Sobre el blog"</td>
+            <td>Organiza tarjetas en columnas flexibles sin usar floats</td>
+          </tr>
+          <tr>
+            <td class="mono">display: flex</td>
+            <td>Barra de navegación, pie de página, formularios</td>
+            <td>Alinea elementos horizontalmente y distribuye espacio</td>
+          </tr>
+          <tr>
+            <td class="mono">:hover</td>
+            <td>Tarjetas de artículos, botones, enlaces del menú</td>
+            <td>Da retroalimentación visual inmediata al pasar el cursor</td>
+          </tr>
+          <tr>
+            <td class="mono">:focus-visible</td>
+            <td>Campos de formulario, enlaces, botones</td>
+            <td>Resalta el elemento activo al navegar con teclado</td>
+          </tr>
+          <tr>
+            <td class="mono">:nth-child()</td>
+            <td>Filas de esta tabla</td>
+            <td>Alterna el color de fondo para facilitar la lectura</td>
+          </tr>
+          <tr>
+            <td class="mono">:checked</td>
+            <td>Casilla "Recordarme" del login</td>
+            <td>Cambia el estilo de la casilla cuando está marcada</td>
+          </tr>
+          <tr>
+            <td class="mono">@media (max-width)</td>
+            <td>Toda la hoja de estilos</td>
+            <td>Adapta el diseño a tablets y celulares</td>
+          </tr>
+          <tr>
+            <td class="mono">@container</td>
+            <td>Tarjetas dentro del grid de artículos</td>
+            <td>Ajusta el tamaño del título según el espacio disponible de su contenedor, no de la pantalla</td>
+          </tr>
+          <tr>
+            <td class="mono">transition</td>
+            <td>Tarjetas, botones, campos de formulario</td>
+            <td>Suaviza los cambios de estado para que se sientan naturales</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>Bitácora de Sistemas — apuntes de un estudiante e ingeniero en sistemas, Guatemala.</p>
+    <div class="footer-links">
+      <a href="../index.html">Artículos</a>
+      <a href="login.html">Iniciar sesión</a>
+      <a href="registro.html">Crear cuenta</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

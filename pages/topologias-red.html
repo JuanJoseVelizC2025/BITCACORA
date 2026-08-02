@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topologías de red: de la estrella al modelo que realmente usamos — Bitácora de Sistemas</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav">
+    <a href="../index.html" class="logo"><span class="node-dot"></span>Bitácora de Sistemas</a>
+    <div class="nav-links">
+      <a href="../index.html">Artículos</a>
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html" class="btn">Iniciar sesión</a>
+      <a href="registro.html" class="btn btn-solid">Crear cuenta</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <article class="article-head">
+    <span class="tag tag-redes"><span class="dot"></span>Redes</span>
+    <h1>Topologías de red: de la estrella al modelo que realmente usamos</h1>
+    <div class="article-meta">
+      <span>Redes de Computadoras · Ing. Wylian Cabezas</span>
+      <span>26 JUN 2026</span>
+      <span>6 min de lectura</span>
+    </div>
+  </article>
+
+  <div class="article-body">
+    <p>La topología de una red describe cómo están físicamente (o lógicamente) conectados los dispositivos entre sí. Elegir bien la topología afecta directamente el costo, la velocidad y qué tan bien tolera fallos la red.</p>
+
+    <h2>Bus</h2>
+    <p>Todos los dispositivos comparten un único cable central. Es barata de instalar, pero si el cable principal falla, toda la red se cae. Casi no se usa hoy en día.</p>
+
+    <h2>Estrella</h2>
+    <p>Cada dispositivo se conecta individualmente a un punto central, normalmente un switch. Es la topología más común en redes actuales: si un cable falla, solo afecta a ese dispositivo, no a toda la red.</p>
+
+    <div class="callout">La mayoría de redes domésticas y de oficina que conocemos hoy son, en el fondo, topologías en estrella.</div>
+
+    <h2>Anillo</h2>
+    <p>Cada dispositivo se conecta a otros dos, formando un círculo. Los datos viajan en una dirección alrededor del anillo. Es más resistente que el bus, pero un solo punto roto puede afectar a toda la red si no hay redundancia.</p>
+
+    <h2>Malla</h2>
+    <p>Cada dispositivo se conecta con varios (o todos) los demás. Es extremadamente tolerante a fallos, porque siempre hay rutas alternativas, pero es cara y compleja de mantener por la cantidad de cableado o enlaces necesarios.</p>
+
+    <h2>Lo que realmente se usa hoy</h2>
+    <p>En la práctica, la mayoría de redes empresariales son híbridas: estrellas conectadas entre sí, formando lo que a veces se llama topología de árbol o estrella extendida. Cada switch de acceso conecta sus dispositivos en estrella, y esos switches se conectan entre sí siguiendo una jerarquía.</p>
+  </div>
+
+  <div class="node-line"><span class="node-dot"></span></div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>Bitácora de Sistemas — apuntes de un estudiante e ingeniero en sistemas, Guatemala.</p>
+    <div class="footer-links">
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html">Iniciar sesión</a>
+      <a href="registro.html">Crear cuenta</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

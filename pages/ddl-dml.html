@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DDL vs DML: la diferencia que casi todos confunden al inicio — Bitácora de Sistemas</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav">
+    <a href="../index.html" class="logo"><span class="node-dot"></span>Bitácora de Sistemas</a>
+    <div class="nav-links">
+      <a href="../index.html">Artículos</a>
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html" class="btn">Iniciar sesión</a>
+      <a href="registro.html" class="btn btn-solid">Crear cuenta</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <article class="article-head">
+    <span class="tag tag-bd"><span class="dot"></span>Bases de Datos</span>
+    <h1>DDL vs DML: la diferencia que casi todos confunden al inicio</h1>
+    <div class="article-meta">
+      <span>Base de Datos II · Ing. Gilberto Argueta</span>
+      <span>28 JUL 2026</span>
+      <span>5 min de lectura</span>
+    </div>
+  </article>
+
+  <div class="article-body">
+    <p>Al empezar con SQL es muy común mezclar estos dos grupos de comandos, porque ambos se escriben parecido y ambos "hacen algo" en la base de datos. Pero cada uno actúa sobre un nivel distinto.</p>
+
+    <h2>DDL: define la estructura</h2>
+    <p>DDL significa Data Definition Language. Estos comandos no tocan los datos en sí, sino la estructura que los contiene: tablas, columnas, tipos de dato, relaciones.</p>
+    <ul>
+      <li><code>CREATE</code> — crea una tabla, base de datos o índice nuevo</li>
+      <li><code>ALTER</code> — modifica una estructura ya existente</li>
+      <li><code>DROP</code> — elimina por completo una tabla o base de datos</li>
+    </ul>
+
+    <div class="callout">Regla mental sencilla: si el comando cambia el "molde" de la tabla, es DDL. Si cambia lo que hay adentro, es DML.</div>
+
+    <h2>DML: manipula los datos</h2>
+    <p>DML significa Data Manipulation Language. Aquí trabajamos con las filas de información dentro de una tabla que ya existe.</p>
+    <ul>
+      <li><code>INSERT</code> — agrega nuevas filas</li>
+      <li><code>UPDATE</code> — modifica filas existentes</li>
+      <li><code>DELETE</code> — elimina filas</li>
+    </ul>
+
+    <h2>Ejemplo comparado</h2>
+    <pre>-- DDL: crea la estructura
+CREATE TABLE estudiantes (
+  id INT PRIMARY KEY,
+  nombre VARCHAR(50)
+);
+
+-- DML: inserta datos dentro de esa estructura
+INSERT INTO estudiantes (id, nombre)
+VALUES (1, 'Castillo');</pre>
+
+    <h2>Por qué se confunden tanto</h2>
+    <p>La confusión viene de que los dos grupos usan una sintaxis muy similar y se ejecutan en el mismo motor de base de datos. La diferencia real está en el efecto: DDL cambia el esquema (y normalmente no se puede deshacer con un simple ROLLBACK), mientras que DML cambia el contenido, y sí suele poder revertirse dentro de una transacción.</p>
+  </div>
+
+  <div class="node-line"><span class="node-dot"></span></div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>Bitácora de Sistemas — apuntes de un estudiante e ingeniero en sistemas, Guatemala.</p>
+    <div class="footer-links">
+      <a href="sobre.html">Sobre el blog</a>
+      <a href="login.html">Iniciar sesión</a>
+      <a href="registro.html">Crear cuenta</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
